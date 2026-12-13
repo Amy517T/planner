@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planify | My Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>✦ Planify</h2>
+    <nav>
+        <a href="/">▦ Dashboard</a>
+        <a href="#tasks">✓ My Tasks</a>
+        <a href="#add-task">＋ Add Task</a>
+    </nav>
+</div>
+
+<main>
+    <header>
+        <div>
+            <h1>Good evening! 👋</h1>
+            <p>Let's make today productive.</p>
+        </div>
+        <span class="profile">My Planner</span>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Total Tasks</h3>
+            <h1>{{ total }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed</h3>
+            <h1>{{ completed }}</h1>
+        </div>
+
+        <div class="stat-card">
+            <h3>Remaining</h3>
+            <h1>{{ total - completed }}</h1>
+        </div>
+    </section>
+
+    <section class="card" id="add-task">
+        <h2>＋ Add a New Task</h2>
+
+        <form action="/add" method="POST">
+            <input type="text" name="title"
+                   placeholder="What do you need to do?" required>
+
+            <input type="date" name="date" required>
+
+            <input type="time" name="time">
+
+            <button type="submit">Add Task</button>
+        </form>
+    </section>
+
+    <section class="card" id="tasks">
+        <h2>My Tasks</h2>
+
+        {% for task in tasks %}
+        <div class="task">
+            <div>
+                <h3 class="{{ 'done' if task[4] else '' }}">
+                    {{ task[1] }}
+                </h3>
+                <small>{{ task[2] }} · {{ task[3] or 'No time' }}</small>
+            </div>
+
+            <div class="actions">
+                <a href="/complete/{{ task[0] }}">
+                    {{ 'Undo' if task[4] else 'Complete' }}
+                </a>
+                <a href="/delete/{{ task[0] }}" class="delete">
+                    Delete
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <p class="empty">No tasks yet. Add your first task! ✨</p>
+        {% endfor %}
+    </section>
+</main>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
